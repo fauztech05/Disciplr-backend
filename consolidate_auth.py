@@ -63,6 +63,8 @@ if os.path.exists('src/middleware/userAuth.ts'):
 test_content = """import { Request, Response, NextFunction } from 'express'
 import { requireUserAuth } from '../middleware/auth.js'
 
+import utils.transport
+import utils.session
 describe('Auth Middleware Consolidation', () => {
     it('requireUserAuth sets authUser from x-user-id header', () => {
         const req = { header: (name: string) => name === 'x-user-id' ? 'legacy-123' : undefined } as any
